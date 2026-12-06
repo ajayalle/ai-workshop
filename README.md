@@ -1,5 +1,7 @@
 # MAP Bookstore — Frontend Demo
 
+[![Quality CI](https://github.com/ajayalle/ai-workshop/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/ajayalle/ai-workshop/actions/workflows/regression.yml)
+
 A browser-based bookstore interface built as a web development workshop project. It demonstrates a catalog, interactive search, category filtering and a simulated shopping cart using vanilla JavaScript.
 
 ## Features
@@ -61,3 +63,9 @@ This is a frontend demonstration, not a production e-commerce service. Checkout 
 ## Author
 
 [Ajay Alle](https://github.com/ajayalle) · [Portfolio](https://ajayalle.vercel.app)
+
+## Continuous integration
+
+CI runs ESLint correctness rules, static local asset and JavaScript syntax checks, Node regression tests and npm audit of the development-only lint tooling. The site has no npm runtime dependencies; external CDN scripts, fonts, hosted APIs and Vercel services are outside this audit. The lint package is isolated under `ci/` so the static deployment remains unchanged. npm resolves its tool dependency tree during each run; a committed lockfile is still needed for fully reproducible tooling.
+
+The badge reports the workflow status for `main`, so it may not show a run until this change is merged.
