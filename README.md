@@ -35,7 +35,14 @@ Visit `http://localhost:8000`.
 | --- | --- |
 | `index.html` | Page structure and interface |
 | `style.css` | Layout, styling and responsiveness |
-| `script.js` | Sample book data and interactive behavior |
+| `catalog.js` | Sample book data and search logic |
+| `notifications.js` | Toast notifications |
+| `script.js` | DOM interactions and shopping cart |
+| `tests/bookstore.test.cjs` | Regression tests |
+
+## Tests
+
+Run `node --test tests/bookstore.test.cjs` with Node.js 20 or newer. The tests load the scripts in the same order as the HTML and cover search, cart, notifications and keyboard category activation.
 
 ## Application flow
 

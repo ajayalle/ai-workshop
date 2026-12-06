@@ -4,12 +4,15 @@ const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const vm=require('node:vm');
 const {join}=require('node:path');
-const source=readFileSync(join(__dirname,'../script.js'),'utf8');
+const sources=['catalog.js','notifications.js','script.js'].map(name=>readFileSync(join(__dirname,'..',name),'utf8'));
 
 function setup(){
     const elements=new Map();
     const anchorEvents=[];
     const notifications=[];
+    const category=makeElement();
+    category.dataset={category:'fiction'};
+    category.click=()=>category.handlers.click();
     function makeElement(){
         return {handlers:{},style:{},classList:{add(){},remove(){},toggle(){}},
             addEventListener(name,fn){this.handlers[name]=fn;},
@@ -22,7 +25,8 @@ function setup(){
     }));
     const document={
         getElementById(id){if(!elements.has(id))elements.set(id,makeElement());return elements.get(id);},
-        querySelectorAll(query){return query==='a[href^="#"]'?anchors:[];},
+        querySelectorAll(query){return query==='a[href^="#"]'?anchors:query==='.category-card'?[category]:[];},
+        querySelector(){return makeElement();},
         addEventListener(){},
         createElement(tag){assert.notEqual(tag,'style');return makeElement();},
         body:{appendChild(node){notifications.push(node);}}
@@ -30,8 +34,8 @@ function setup(){
     const alerts=[];
     const timers=[];
     const context=vm.createContext({document,window:{addEventListener(){}},alert:v=>alerts.push(v),setTimeout:fn=>timers.push(fn)});
-    vm.runInContext(source,context);
-    return {context,document,anchors,anchorEvents,alerts,notifications,timers};
+    for(const source of sources) vm.runInContext(source,context);
+    return {context,document,anchors,anchorEvents,alerts,notifications,timers,category};
 }
 
 test('exact fiction category excludes non-fiction',()=>{
@@ -77,4 +81,16 @@ test('newsletter explicitly discloses demo status',()=>{
     form.handlers.submit({preventDefault(){},target:form});
     assert.match(t.alerts[0],/not been submitted or subscribed/);
     assert.equal(form.resetCalled,true);
+});
+
+test('category cards support Enter and Space',()=>{
+    const t=setup();
+    t.context.setupEventListeners();
+    for(const key of ['Enter',' ']){
+        let prevented=false;
+        t.category.handlers.keydown({key,preventDefault(){prevented=true;}});
+        assert.equal(prevented,true);
+        assert.ok(t.document.getElementById('featured-books').innerHTML.includes('The Midnight Library'));
+        assert.ok(!t.document.getElementById('featured-books').innerHTML.includes('Atomic Habits'));
+    }
 });
