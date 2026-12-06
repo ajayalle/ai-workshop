@@ -72,6 +72,21 @@ function createBookCard(book) {
     `;
 }
 
+// Treat exact category names as category searches, not substring matches.
+function searchBooks(value) {
+    const query = value.trim().toLowerCase();
+    const allBooks = [...booksData.featured, ...booksData.bestsellers];
+    if (query.length < 2) return [];
+    if (allBooks.some(book => book.category === query)) {
+        return allBooks.filter(book => book.category === query);
+    }
+    return allBooks.filter(book =>
+        book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query) ||
+        book.category.toLowerCase().includes(query)
+    );
+}
+
 // Setup event listeners
 function setupEventListeners() {
     // Navbar scroll effect
@@ -119,18 +134,13 @@ function setupEventListeners() {
     
     // Search functionality
     searchInput.addEventListener('input', (e) => {
-        const query = e.target.value.toLowerCase();
+        const query = e.target.value.trim().toLowerCase();
         if (query.length < 2) {
             searchResults.innerHTML = '';
             return;
         }
         
-        const allBooks = [...booksData.featured, ...booksData.bestsellers];
-        const results = allBooks.filter(book => 
-            book.title.toLowerCase().includes(query) || 
-            book.author.toLowerCase().includes(query) ||
-            book.category.toLowerCase().includes(query)
-        );
+        const results = searchBooks(query);
         
         if (results.length > 0) {
             searchResults.innerHTML = results.map(book => `
@@ -181,8 +191,7 @@ function setupEventListeners() {
     // Newsletter form
     newsletterForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const email = e.target.querySelector('input').value;
-        alert(`Thank you for subscribing with ${email}!\n\nYou'll receive our latest updates and exclusive offers.`);
+        alert('Newsletter demo only. Your email has not been submitted or subscribed.');
         e.target.reset();
     });
     
@@ -285,44 +294,18 @@ function showNotification(message) {
         border-radius: 1rem;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
         z-index: 10000;
-        animation: slideIn 0.3s ease;
+        animation: mapToastIn 0.3s ease;
         font-weight: 600;
     `;
     notification.textContent = message;
-    
-    // Add animation
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes slideIn {
-            from {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        @keyframes slideOut {
-            from {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            to {
-                transform: translateX(400px);
-                opacity: 0;
-            }
-        }
-    `;
-    document.head.appendChild(style);
     
     document.body.appendChild(notification);
     
     // Remove after 3 seconds
     setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
+        notification.style.animation = 'mapToastOut 0.3s ease';
         setTimeout(() => {
-            document.body.removeChild(notification);
+            notification.remove();
         }, 300);
     }, 3000);
 }
@@ -331,7 +314,9 @@ function showNotification(message) {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.getElementById(href.slice(1));
         if (target) {
             target.scrollIntoView({ behavior: 'smooth' });
         }
