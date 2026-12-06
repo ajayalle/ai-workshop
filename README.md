@@ -4,6 +4,8 @@
 
 A browser-based bookstore interface built as a web development workshop project. It demonstrates a catalog, interactive search, category filtering and a simulated shopping cart using vanilla JavaScript.
 
+[Hosted demo](https://ai-workshop-beige.vercel.app) · [Project walkthrough](docs/DEMO.md) · [Quality workflow](https://github.com/ajayalle/ai-workshop/actions/workflows/regression.yml)
+
 ## Features
 
 - Featured books and bestseller sections
@@ -68,4 +70,8 @@ This is a frontend demonstration, not a production e-commerce service. Checkout 
 
 CI runs ESLint correctness rules, static local asset and JavaScript syntax checks, Node regression tests and npm audit of the development-only lint tooling. The site has no npm runtime dependencies; external CDN scripts, fonts, hosted APIs and Vercel services are outside this audit. The lint package is isolated under `ci/` so the static deployment remains unchanged. npm resolves its tool dependency tree during each run; a committed lockfile is still needed for fully reproducible tooling.
 
-The badge reports the workflow status for `main`, so it may not show a run until this change is merged.
+The badge reports the actual workflow status for `main`.
+
+## Licensing and attribution
+
+No explicit open-source license is included. Confirm authorship, workshop or training terms, and any third-party material permissions before choosing a license. This repository's public visibility is not a blanket license to redistribute its contents.
