@@ -1,10 +1,10 @@
 # MAP Bookstore — Frontend Demo
 
-[![Quality CI](https://github.com/ajayalle/ai-workshop/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/ajayalle/ai-workshop/actions/workflows/regression.yml)
+[![Quality CI](https://github.com/ajayalle/map-bookstore-frontend/actions/workflows/regression.yml/badge.svg?branch=main)](https://github.com/ajayalle/map-bookstore-frontend/actions/workflows/regression.yml)
 
 A browser-based bookstore interface built as a web development workshop project. It demonstrates a catalog, interactive search, category filtering and a simulated shopping cart using vanilla JavaScript.
 
-[Hosted demo](https://ai-workshop-beige.vercel.app) · [Project walkthrough](docs/DEMO.md) · [Quality workflow](https://github.com/ajayalle/ai-workshop/actions/workflows/regression.yml)
+[Hosted demo](https://ai-workshop-beige.vercel.app) · [Project walkthrough](docs/DEMO.md) · [Quality workflow](https://github.com/ajayalle/map-bookstore-frontend/actions/workflows/regression.yml)
 
 ## Features
 
@@ -21,8 +21,8 @@ HTML5, CSS3 and vanilla JavaScript. Google Fonts are loaded externally by the pa
 ## Run locally
 
 ```bash
-git clone https://github.com/ajayalle/ai-workshop.git
-cd ai-workshop
+git clone https://github.com/ajayalle/map-bookstore-frontend.git
+cd map-bookstore-frontend
 ```
 
 Open `index.html` in a browser, or serve the folder with Python (optional):
